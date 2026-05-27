@@ -1,0 +1,118 @@
+/* ============================================
+   JALLIEN - Hoja de Estilos Principal
+   ============================================ */
+
+/* --- Variables de Diseño (Design Tokens) --- */
+:root {
+    --bg-black: #000000;
+    --text-white: #ffffff;
+    --gray-border: #333333;
+    --accent-glass: rgba(255, 255, 255, 0.03);
+    --accent-hover: rgba(255, 255, 255, 0.07);
+}
+
+/* --- Reset y Base --- */
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* --- Fondo Estelar Animado --- */
+.stars-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: black;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+/* --- Componentes de Diseño --- */
+.glass-card {
+    background: var(--accent-glass);
+    border: 1px solid var(--gray-border);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+    border-color: white;
+    background: var(--accent-hover);
+    transform: translateY(-8px);
+}
+
+/* --- Logos --- */
+.brand-logo {
+    filter: invert(1) brightness(1.5);
+    max-height: 75px;
+    width: auto;
+}
+
+.brand-text-logo {
+    filter: invert(1) brightness(1.5);
+    max-height: 60px;
+    width: auto;
+}
+
+.hero-logo-main {
+    max-height: 160px;
+    width: auto;
+}
+
+.hero-logo-text {
+    max-height: 100px;
+    width: auto;
+}
+
+/* --- Productos --- */
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* --- Carrito Lateral --- */
+.cart-sidebar {
+    background: black;
+    border-left: 1px solid var(--gray-border);
+    transition: transform 0.5s ease-in-out;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Botones --- */
+.btn-outline {
+    border: 1px solid white;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: black;
+}
+
+/* --- Animaciones --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade {
+    animation: fadeIn 0.8s forwards;
+}

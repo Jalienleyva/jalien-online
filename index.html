@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jallien - Camisetas Personalizadas</title>
+
+    <!-- Fuentes externas -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (utilidades de layout y spacing) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Estilos propios del proyecto -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Capa de fondo estelar (generada por JS) -->
+    <div class="stars-canvas" id="starfield"></div>
+
+    <!-- ==================== NAVEGACIÓN ==================== -->
+    <nav class="p-4 md:p-6 flex justify-between items-center sticky top-0 z-40 bg-black/80 backdrop-blur-lg border-b border-white/10">
+        <div class="flex items-center gap-4 md:gap-6">
+            <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo Jallien" class="brand-logo">
+            <img src="https://lh3.googleusercontent.com/u/0/d/1tK0fbosw3OGGyqXbAEbOxhbkan0--4vh" alt="Jallien" class="brand-text-logo">
+        </div>
+        <div class="flex items-center gap-8 text-xs uppercase tracking-widest">
+            <a href="#coleccion" class="hover:text-gray-400 transition hidden md:block">Colección</a>
+            <a href="#contacto"  class="hover:text-gray-400 transition hidden md:block">Contacto</a>
+            <!-- Botón del carrito -->
+            <button onclick="toggleCart()" class="relative group" aria-label="Abrir carrito">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition">
+                    <circle cx="8"  cy="21" r="1"/>
+                    <circle cx="19" cy="21" r="1"/>
+                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                </svg>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-white text-black text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <header class="py-20 md:py-32 px-6 text-center max-w-5xl mx-auto animate-fade">
+        <div class="mb-12 flex flex-col items-center gap-6">
+            <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo Principal Jallien" class="hero-logo-main invert brightness-150">
+            <img src="https://lh3.googleusercontent.com/u/0/d/1tK0fbosw3OGGyqXbAEbOxhbkan0--4vh" alt="Texto Logo Jallien"  class="hero-logo-text invert brightness-150">
+        </div>
+        <h2 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter uppercase">Diseños Estelares.</h2>
+        <p class="text-gray-400 text-sm md:text-xl uppercase tracking-[0.4em] mb-12">Totalmente personalizadas</p>
+        <a href="#coleccion" class="bg-white text-black px-12 py-5 font-bold uppercase tracking-widest hover:bg-gray-200 transition text-sm">
+            Explorar Galaxia
+        </a>
+    </header>
+
+    <!-- ==================== CATÁLOGO ==================== -->
+    <section id="coleccion" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <h3 class="text-3xl font-bold uppercase tracking-tighter border-l-2 border-white pl-4">La Colección</h3>
+        </div>
+        <!-- Los productos se renderizan aquí mediante script.js -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10" id="product-grid"></div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section id="contacto" class="max-w-3xl mx-auto px-6 py-32 animate-fade">
+        <div class="border border-white/20 p-12 relative bg-white/5">
+            <h3 class="text-2xl font-bold text-center mb-10 uppercase tracking-widest">Contacto</h3>
+            <form onsubmit="handleSubmit(event)" class="space-y-8">
+                <input
+                    type="text"
+                    placeholder="NOMBRE"
+                    required
+                    class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm"
+                >
+                <input
+                    type="email"
+                    placeholder="EMAIL"
+                    required
+                    class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm"
+                >
+                <textarea
+                    placeholder="MENSAJE"
+                    rows="3"
+                    required
+                    class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm"
+                ></textarea>
+                <button type="submit" class="w-full btn-outline py-5 font-bold uppercase tracking-[0.3em] text-sm">
+                    Enviar a la Base
+                </button>
+            </form>
+            <div id="contact-success" class="hidden mt-6 text-center text-xs text-gray-400 animate-pulse uppercase tracking-widest">
+                Mensaje enviado con éxito.
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-20 border-t border-white/5 text-center">
+        <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo Footer" class="w-12 mx-auto opacity-30 invert mb-6">
+        <p class="text-[10px] text-gray-600 uppercase tracking-[0.5em]">Jallien &copy; 2024 / Estética Galáctica</p>
+    </footer>
+
+    <!-- ==================== CARRITO LATERAL ==================== -->
+    <aside id="cart-sidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full md:w-[450px] z-50 translate-x-full flex flex-col" aria-label="Carrito de compras">
+        <div class="p-8 border-b border-white/10 flex justify-between items-center">
+            <h3 class="text-xl font-bold uppercase tracking-widest">Bolsa</h3>
+            <button onclick="toggleCart()" class="hover:scale-125 transition" aria-label="Cerrar carrito">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto p-8 space-y-6"></div>
+        <div class="p-8 border-t border-white/10 bg-white/5">
+            <div class="flex justify-between text-lg font-bold mb-6 uppercase tracking-widest">
+                <span>Subtotal</span>
+                <span id="cart-total">$0 MXN</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-white text-black py-5 font-bold uppercase tracking-widest hover:invert transition-all">
+                Finalizar Orden
+            </button>
+        </div>
+    </aside>
+
+    <!-- Overlay oscuro detrás del carrito -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity"></div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- Firebase (base de datos en la nube) -->
+    <script type="module" src="firebase.js"></script>
+
+    <!-- Lógica principal de la app -->
+    <script src="script.js"></script>
+
+</body>
+</html>
