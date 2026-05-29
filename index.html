@@ -4,111 +4,184 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jallien - Camisetas Personalizadas</title>
-
-    <!-- Fuentes externas -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS (utilidades de layout y spacing) -->
+    <!-- Dependencias Externas -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos (CSS Interno) -->
+    <style>
+        :root {
+            --bg-black: #000000;
+            --text-white: #ffffff;
+            --gray-border: #333333;
+            --accent-glass: rgba(255, 255, 255, 0.03);
+            --accent-hover: rgba(255, 255, 255, 0.07);
+        }
 
-    <!-- Estilos propios del proyecto -->
-    <link rel="stylesheet" href="style.css">
+        body {
+            font-family: 'Space+Grotesk', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Fondo Estelar Animado */
+        .stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: black;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        /* Componentes de Diseño */
+        .glass-card {
+            background: var(--accent-glass);
+            border: 1px solid var(--gray-border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: white;
+            background: var(--accent-hover);
+            transform: translateY(-8px);
+        }
+
+        .brand-logo {
+            filter: invert(1) brightness(1.5);
+            max-height: 75px;
+            width: auto;
+        }
+
+        .brand-text-logo {
+            filter: invert(1) brightness(1.5);
+            max-height: 60px;
+            width: auto;
+        }
+
+        .hero-logo-main {
+            max-height: 160px;
+            width: auto;
+        }
+
+        .hero-logo-text {
+            max-height: 100px;
+            width: auto;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .cart-sidebar {
+            background: black;
+            border-left: 1px solid var(--gray-border);
+            transition: transform 0.5s ease-in-out;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .btn-outline {
+            border: 1px solid white;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: black;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.8s forwards;
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Capa de fondo estelar (generada por JS) -->
+    <!-- Capa de fondo estelar -->
     <div class="stars-canvas" id="starfield"></div>
 
-    <!-- ==================== NAVEGACIÓN ==================== -->
+    <!-- Navegación -->
     <nav class="p-4 md:p-6 flex justify-between items-center sticky top-0 z-40 bg-black/80 backdrop-blur-lg border-b border-white/10">
         <div class="flex items-center gap-4 md:gap-6">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo Jallien" class="brand-logo">
+            <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo" class="brand-logo">
             <img src="https://lh3.googleusercontent.com/u/0/d/1tK0fbosw3OGGyqXbAEbOxhbkan0--4vh" alt="Jallien" class="brand-text-logo">
         </div>
         <div class="flex items-center gap-8 text-xs uppercase tracking-widest">
             <a href="#coleccion" class="hover:text-gray-400 transition hidden md:block">Colección</a>
-            <a href="#contacto"  class="hover:text-gray-400 transition hidden md:block">Contacto</a>
-            <!-- Botón del carrito -->
-            <button onclick="toggleCart()" class="relative group" aria-label="Abrir carrito">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition">
-                    <circle cx="8"  cy="21" r="1"/>
-                    <circle cx="19" cy="21" r="1"/>
-                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-                </svg>
+            <a href="#contacto" class="hover:text-gray-400 transition hidden md:block">Contacto</a>
+            <button onclick="toggleCart()" class="relative group">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:scale-110 transition"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
                 <span id="cart-count" class="absolute -top-2 -right-2 bg-white text-black text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full">0</span>
             </button>
         </div>
     </nav>
 
-    <!-- ==================== HERO ==================== -->
+    <!-- Sección Hero -->
     <header class="py-20 md:py-32 px-6 text-center max-w-5xl mx-auto animate-fade">
         <div class="mb-12 flex flex-col items-center gap-6">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo Principal Jallien" class="hero-logo-main invert brightness-150">
-            <img src="https://lh3.googleusercontent.com/u/0/d/1tK0fbosw3OGGyqXbAEbOxhbkan0--4vh" alt="Texto Logo Jallien"  class="hero-logo-text invert brightness-150">
+             <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo Principal" class="hero-logo-main invert brightness-150">
+             <img src="https://lh3.googleusercontent.com/u/0/d/1tK0fbosw3OGGyqXbAEbOxhbkan0--4vh" alt="Texto Logo" class="hero-logo-text invert brightness-150">
         </div>
         <h2 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter uppercase">Diseños Estelares.</h2>
         <p class="text-gray-400 text-sm md:text-xl uppercase tracking-[0.4em] mb-12">Totalmente personalizadas</p>
-        <a href="#coleccion" class="bg-white text-black px-12 py-5 font-bold uppercase tracking-widest hover:bg-gray-200 transition text-sm">
-            Explorar Galaxia
-        </a>
+        <a href="#coleccion" class="bg-white text-black px-12 py-5 font-bold uppercase tracking-widest hover:bg-gray-200 transition text-sm">Explorar Galaxia</a>
     </header>
 
-    <!-- ==================== CATÁLOGO ==================== -->
+    <!-- Catálogo de Productos -->
     <section id="coleccion" class="max-w-7xl mx-auto px-6 py-20">
         <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
             <h3 class="text-3xl font-bold uppercase tracking-tighter border-l-2 border-white pl-4">La Colección</h3>
         </div>
-        <!-- Los productos se renderizan aquí mediante script.js -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10" id="product-grid"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10" id="product-grid">
+            <!-- Los productos se cargan dinámicamente mediante JS -->
+        </div>
     </section>
 
-    <!-- ==================== CONTACTO ==================== -->
+    <!-- Sección de Contacto -->
     <section id="contacto" class="max-w-3xl mx-auto px-6 py-32 animate-fade">
         <div class="border border-white/20 p-12 relative bg-white/5">
             <h3 class="text-2xl font-bold text-center mb-10 uppercase tracking-widest">Contacto</h3>
             <form onsubmit="handleSubmit(event)" class="space-y-8">
-                <input
-                    type="text"
-                    placeholder="NOMBRE"
-                    required
-                    class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm"
-                >
-                <input
-                    type="email"
-                    placeholder="EMAIL"
-                    required
-                    class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm"
-                >
-                <textarea
-                    placeholder="MENSAJE"
-                    rows="3"
-                    required
-                    class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm"
-                ></textarea>
-                <button type="submit" class="w-full btn-outline py-5 font-bold uppercase tracking-[0.3em] text-sm">
-                    Enviar a la Base
-                </button>
+                <input type="text" placeholder="NOMBRE" required class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm">
+                <input type="email" placeholder="EMAIL" required class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm">
+                <textarea placeholder="MENSAJE" rows="3" required class="w-full bg-transparent border-b border-white/20 p-4 focus:outline-none focus:border-white transition text-center uppercase tracking-widest text-sm"></textarea>
+                <button type="submit" class="w-full btn-outline py-5 font-bold uppercase tracking-[0.3em] text-sm">Enviar a la Base</button>
             </form>
-            <div id="contact-success" class="hidden mt-6 text-center text-xs text-gray-400 animate-pulse uppercase tracking-widest">
-                Mensaje enviado con éxito.
-            </div>
+            <div id="contact-success" class="hidden mt-6 text-center text-xs text-gray-400 animate-pulse uppercase tracking-widest">Mensaje enviado con éxito.</div>
         </div>
     </section>
 
-    <!-- ==================== FOOTER ==================== -->
+    <!-- Footer -->
     <footer class="py-20 border-t border-white/5 text-center">
         <img src="https://lh3.googleusercontent.com/u/0/d/1BWk4AE7AytT-gRCO-USLMlzbe5XcY2MS" alt="Logo Footer" class="w-12 mx-auto opacity-30 invert mb-6">
         <p class="text-[10px] text-gray-600 uppercase tracking-[0.5em]">Jallien &copy; 2024 / Estética Galáctica</p>
     </footer>
 
-    <!-- ==================== CARRITO LATERAL ==================== -->
-    <aside id="cart-sidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full md:w-[450px] z-50 translate-x-full flex flex-col" aria-label="Carrito de compras">
+    <!-- Carrito Lateral -->
+    <div id="cart-sidebar" class="cart-sidebar fixed top-0 right-0 h-full w-full md:w-[450px] z-50 translate-x-full flex flex-col">
         <div class="p-8 border-b border-white/10 flex justify-between items-center">
             <h3 class="text-xl font-bold uppercase tracking-widest">Bolsa</h3>
-            <button onclick="toggleCart()" class="hover:scale-125 transition" aria-label="Cerrar carrito">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-                </svg>
+            <button onclick="toggleCart()" class="hover:scale-125 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
         </div>
         <div id="cart-items" class="flex-grow overflow-y-auto p-8 space-y-6"></div>
@@ -117,21 +190,203 @@
                 <span>Subtotal</span>
                 <span id="cart-total">$0 MXN</span>
             </div>
-            <button onclick="checkout()" class="w-full bg-white text-black py-5 font-bold uppercase tracking-widest hover:invert transition-all">
-                Finalizar Orden
-            </button>
+            <button onclick="checkout()" class="w-full bg-white text-black py-5 font-bold uppercase tracking-widest hover:invert transition-all">Finalizar Orden</button>
         </div>
-    </aside>
+    </div>
 
-    <!-- Overlay oscuro detrás del carrito -->
+    <!-- Overlay del Carrito -->
     <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity"></div>
 
-    <!-- ==================== SCRIPTS ==================== -->
-    <!-- Firebase (base de datos en la nube) -->
-    <script type="module" src="firebase.js"></script>
+    <!-- Lógica (JS Interno) -->
+    <script>
+        // Configuración de Datos
+        const products = [
+            { id: 1, type: 'Camiseta', name: "Fav Character", price: 270, img: "https://lh3.googleusercontent.com/u/0/d/17xb5pjgqglONdPCUhXZNqwvS6S9vuse7" },
+            { id: 2, type: 'Camiseta', name: "Fav Character", price: 280, img: "https://lh3.googleusercontent.com/u/0/d/1DJ-EGDawrKdO6ljr9fHouVgVgTCVlGxg" },
+            { id: 3, type: 'Camiseta', name: "Fav Character", price: 290, img: "https://lh3.googleusercontent.com/u/0/d/13JvZNHfNo0Sf43cKIlogfglE6THhjDHU" },
+            { id: 4, type: 'Camiseta', name: "Portrait", price: 270, img: "https://lh3.googleusercontent.com/u/0/d/1dvWaEQQasL2m_mpPClVmEKd2PG5WI7rg" },
+            { id: 5, type: 'Camiseta', name: "Portrait", price: 285, img: "https://lh3.googleusercontent.com/u/0/d/1X1SWU3vERZeC_eDYVA9BISnfio0HS0pZ" },
+            { id: 6, type: 'Sudadera', name: "Pet Portrait", price: 300, img: "https://lh3.googleusercontent.com/u/0/d/1QH1TqwNMf7aEW19YI8u-l5dhhMvNe-tB" },
+            { id: 7, type: 'Sudadera', name: "Pet Portrait", price: 300, img: "https://lh3.googleusercontent.com/u/0/d/1q1kvZgKM4HD1ZmSR5wfxLBVGTvGKPfJl" },
+            { id: 8, type: 'Camiseta', name: "Cute Design", price: 275, img: "https://lh3.googleusercontent.com/u/0/d/1lYaLkAkIPVc0Rsrfm9rBlfvZccxQllu2" },
+            { id: 9, type: 'Camiseta', name: "Cool Design", price: 275, img: "https://lh3.googleusercontent.com/u/0/d/1Hre2u1ADK3vN90FKWEGdq5i2XjCcyIWD" },
+            { id: 10, type: 'Tennis', name: "Logo", price: 295, img: "https://lh3.googleusercontent.com/u/0/d/17e4vsjj8PIqnyhyUTVzPT_q258dBDPPN" }
+        ];
 
-    <!-- Lógica principal de la app -->
-    <script src="script.js"></script>
+        let cart = [];
 
+        // Funciones de Inicialización
+        function initStars() {
+            const field = document.getElementById('starfield');
+            if(!field) return;
+            for(let i=0; i<150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 2;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.opacity = Math.random();
+                field.appendChild(star);
+            }
+        }
+
+        // Renderizado de UI
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            if(!grid) return;
+            
+            grid.innerHTML = products.map(p => `
+                <div class="glass-card flex flex-col group overflow-hidden">
+                    <div class="h-80 overflow-hidden bg-white/5 relative">
+                        <img src="${p.img}" alt="${p.name}" class="product-img group-hover:scale-110" onerror="handleImageError(this)">
+                        <div class="absolute top-4 right-4 bg-black/80 px-3 py-1 text-[10px] font-bold border border-white/20">
+                            $${p.price} MXN
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-[9px] text-gray-500 uppercase tracking-widest mb-1">${p.type}</p>
+                        <h4 class="text-lg font-bold uppercase tracking-tight mb-6">${p.name}</h4>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <select id="size-${p.id}" class="bg-black border border-white/10 p-2 text-[10px] uppercase tracking-widest focus:border-white outline-none cursor-pointer">
+                                <option value="CH">CH</option>
+                                <option value="M">M</option>
+                                <option value="G">G</option>
+                            </select>
+                            <select id="color-${p.id}" class="bg-black border border-white/10 p-2 text-[10px] uppercase tracking-widest focus:border-white outline-none cursor-pointer">
+                                <option value="Blanco">Blanco</option>
+                                <option value="Negro">Negro</option>
+                            </select>
+                        </div>
+
+                        <button onclick="addToCart(${p.id}, event)" class="w-full btn-outline py-4 text-[10px] font-bold uppercase tracking-widest">
+                            Añadir Orden
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleImageError(img) {
+            img.parentElement.innerHTML = '<div class="flex items-center justify-center h-full opacity-20 uppercase text-[10px]">Sin imagen disponible</div>';
+        }
+
+        // Lógica del Carrito
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            if(!sidebar || !overlay) return;
+
+            const isHidden = sidebar.classList.contains('translate-x-full');
+
+            if (isHidden) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.add('opacity-100'), 10);
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.remove('opacity-100');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function addToCart(pid, event) {
+            const product = products.find(p => p.id === pid);
+            const size = document.getElementById(`size-${pid}`).value;
+            const color = document.getElementById(`color-${pid}`).value;
+
+            cart.push({
+                cartId: Date.now(),
+                ...product,
+                size,
+                color
+            });
+
+            updateCartUI();
+            
+            // Animación de botón
+            const btn = event.currentTarget;
+            const originalText = btn.innerText;
+            btn.innerText = "CONFIRMADO";
+            btn.style.background = "white";
+            btn.style.color = "black";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "transparent";
+                btn.style.color = "white";
+            }, 1000);
+        }
+
+        function removeFromCart(cid) {
+            cart = cart.filter(i => i.cartId !== cid);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const countLabel = document.getElementById('cart-count');
+            const totalLabel = document.getElementById('cart-total');
+            if(!container || !countLabel || !totalLabel) return;
+
+            countLabel.innerText = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center opacity-20 pt-20 uppercase tracking-widest text-xs">La bolsa está vacía</div>`;
+                totalLabel.innerText = '$0 MXN';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="flex gap-4 border-b border-white/5 pb-4">
+                        <img src="${item.img}" class="w-16 h-16 object-cover border border-white/10" onerror="this.src='https://via.placeholder.com/64'">
+                        <div class="flex-grow">
+                            <h4 class="font-bold uppercase text-[10px] tracking-widest">${item.name}</h4>
+                            <p class="text-[9px] text-gray-500 uppercase mt-1">${item.size} / ${item.color}</p>
+                            <p class="mt-1 font-bold text-xs">$${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.cartId})" class="text-gray-600 hover:text-white transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            totalLabel.innerText = `$${total} MXN`;
+        }
+
+        // Manejo de Formularios y Pago
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contact-success').classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                document.getElementById('contact-success').classList.add('hidden');
+            }, 5000);
+        }
+
+        function checkout() {
+            if(cart.length === 0) return;
+            // Nota: Se evita el uso de alert() por mejores prácticas UI
+            console.log("Iniciando checkout de Jallien...");
+            const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+            const confirmation = document.createElement('div');
+            confirmation.className = "fixed bottom-10 left-1/2 -translate-x-1/2 bg-white text-black px-8 py-4 z-50 uppercase tracking-widest font-bold text-xs shadow-2xl";
+            confirmation.innerText = `Redirigiendo a pago seguro: $${total} MXN`;
+            document.body.appendChild(confirmation);
+            setTimeout(() => confirmation.remove(), 3000);
+        }
+
+        // Ejecución al cargar DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            initStars();
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
 </body>
 </html>
